@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+{% block title %}لوحة الإدارة - Sarray354{% endblock %}
+{% block content %}
+<h2 class="mb-4">لوحة الإدارة</h2>
+
+<div class="row mb-4">
+    <div class="col-md-4">
+        <div class="card text-bg-primary">
+            <div class="card-body">
+                <h5 class="card-title">عدد المستخدمين</h5>
+                <p class="display-6">{{ total_users }}</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<h4>آخر التسجيلات</h4>
+<table class="table table-striped">
+    <thead>
+        <tr>
+            <th>الاسم الكامل</th>
+            <th>البريد الإلكتروني</th>
+            <th>الهاتف</th>
+            <th>تاريخ التسجيل</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for u in latest_users %}
+        <tr>
+            <td>{{ u.full_name() }}</td>
+            <td>{{ u.email }}</td>
+            <td>{{ u.phone or "-" }}</td>
+            <td>{{ u.created_at.strftime("%Y-%m-%d %H:%M") }}</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+
+<a href="{{ url_for('main.admin_users') }}" class="btn btn-primary">عرض كل المستخدمين</a>
+{% endblock %}

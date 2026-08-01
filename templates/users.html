@@ -1,0 +1,53 @@
+{% extends "base.html" %}
+{% block title %}المستخدمون - Sarray354{% endblock %}
+{% block content %}
+<h2 class="mb-4">جميع المستخدمين</h2>
+
+<form method="GET" class="d-flex mb-3" role="search">
+    <input type="text" name="q" value="{{ q }}" class="form-control me-2" placeholder="بحث بالاسم أو البريد أو الهاتف">
+    <button class="btn btn-outline-primary" type="submit">بحث</button>
+</form>
+
+<div class="table-responsive">
+<table class="table table-striped align-middle">
+    <thead>
+        <tr>
+            <th>الصورة</th>
+            <th>الاسم الكامل</th>
+            <th>البريد الإلكتروني</th>
+            <th>الهاتف</th>
+            <th>العمر</th>
+            <th>تاريخ التسجيل</th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for u in users %}
+        <tr>
+            <td>
+                {% if u.photo_filename %}
+                <img src="{{ url_for('static', filename='uploads/' + u.photo_filename) }}"
+                     width="40" height="40" class="rounded-circle" style="object-fit:cover;">
+                {% else %}
+                -
+                {% endif %}
+            </td>
+            <td>{{ u.full_name() }}</td>
+            <td>{{ u.email }}</td>
+            <td>{{ u.phone or "-" }}</td>
+            <td>{{ u.age or "-" }}</td>
+            <td>{{ u.created_at.strftime("%Y-%m-%d") }}</td>
+            <td>
+                {% if u.id != current_user.id %}
+                <form method="POST" action="{{ url_for('main.admin_delete_user', user_id=u.id) }}"
+                      onsubmit="return confirm('هل أنت متأكد من حذف هذا المستخدم؟');">
+                    <button class="btn btn-sm btn-outline-danger" type="submit">حذف</button>
+                </form>
+                {% endif %}
+            </td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+</div>
+{% endblock %}

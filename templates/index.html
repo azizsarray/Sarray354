@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block title %}Sarray354 - الرئيسية{% endblock %}
+{% block content %}
+<div class="p-5 mb-4 bg-body-tertiary rounded-3 text-center">
+    <h1 class="display-5 fw-bold">مرحبًا بك في Sarray354</h1>
+    <p class="col-lg-8 mx-auto fs-5">
+        منصّة بسيطة لإنشاء حسابك الشخصي وإدارة بياناتك بأمان.
+        بياناتك تُخزَّن فقط بعد موافقتك عند التسجيل، ولا يطّلع عليها سوى مدير الموقع.
+    </p>
+    {% if not current_user.is_authenticated %}
+    <div class="d-flex justify-content-center gap-3">
+        <a href="{{ url_for('main.register') }}" class="btn btn-primary btn-lg">إنشاء حساب</a>
+        <a href="{{ url_for('main.login') }}" class="btn btn-outline-secondary btn-lg">تسجيل الدخول</a>
+    </div>
+    {% else %}
+    <a href="{{ url_for('main.dashboard') }}" class="btn btn-primary btn-lg">اذهب إلى حسابي</a>
+    {% endif %}
+</div>
+{% endblock %}
